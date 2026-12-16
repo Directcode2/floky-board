@@ -79,7 +79,7 @@ def test_claim_assigns_labels_and_comments(monkeypatch, tmp_path):
     assert "https://pay.example/x" in comment
     assert "USDT BEP20" in comment
     assert "Binance Pay" in comment
-    assert "747986613" in comment
+    assert "788371583" in comment
     assert len(urls) == 3
 
 

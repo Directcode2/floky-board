@@ -17,6 +17,6 @@
   ],
   "commission_rate": 0.1,
   "payment_network": "USDT BEP20",
-  "binance_pay_id": "",
+  "binance_pay_id": "788371583",
   "board_url": "https://github.com/saidanihocine063-lab/floky-board"
 }
