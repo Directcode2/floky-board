@@ -22,7 +22,7 @@ import gh  # noqa: E402
 
 API = "https://api.github.com"
 STALE_DAYS = 7
-OURS = "digitopia376-sketch"
+OURS = "saidanihocine063-lab"
 
 
 def headers():

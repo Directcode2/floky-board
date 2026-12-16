@@ -22,7 +22,7 @@ Objectif : être **le premier** à ouvrir une PR propre sur une prime réelle, p
 5. Vérifier le diff (`+X −Y`, 1–3 fichiers) avant de pousser.
 
 ## 4. PR (via l'UI GitHub, l'API PAT est 403 sur les repos externes)
-- Branche sur le fork `digitopia376-sketch/<repo>`, nom explicite `fix/<sujet>`.
+- Branche sur le fork `saidanihocine063-lab/<repo>`, nom explicite `fix/<sujet>`.
 - Titre court et factuel ; corps : `Fixes #<issue>` + problème + changement + note CI.
 - Cocher « Allow edits by maintainers ».
 - Vérifier que l'issue affiche le lien vers la PR.
