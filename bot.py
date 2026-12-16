@@ -188,11 +188,17 @@ def telegram_post(issue, amount, language, sc, board_number):
         f"{issue['html_url']}\n"
         f"Claim: {CFG['board_url']}/issues/{board_number}"
     )
-    requests.post(
-        f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
-        json={"chat_id": TELEGRAM_CHAT_ID, "text": text, "disable_web_page_preview": True},
-        timeout=30,
-    )
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    payload = {"chat_id": TELEGRAM_CHAT_ID, "text": text, "disable_web_page_preview": True}
+    # 3 tentatives : le runner GitHub coupe parfois la connexion TLS vers api.telegram.org
+    for attempt in range(3):
+        try:
+            requests.post(url, json=payload, timeout=30)
+            return
+        except requests.RequestException:
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
 
 
 def notify_pending(seen):
