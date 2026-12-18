@@ -15,7 +15,11 @@
     "score": 1000.0,
     "url": "https://github.com/tenstorrent/tt-metal/issues/69121",
     "at": "2026-12-18T13:26:00.597297+00:00",
-    "notified": true
+    "notified": true,
+    "solved": true,
+    "paid": true,
+    "paid_evidence": "https://github.com/tenstorrent/tt-metal/issues/69121#issuecomment-7557252038",
+    "solved_at": "2026-12-18T22:19:11.446926+00:00"
   },
   "6360517571": {
     "board": 113,
