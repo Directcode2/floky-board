@@ -16,6 +16,7 @@ import gh
 API = "https://api.github.com"
 TOKEN = os.environ["GITHUB_TOKEN"]
 BOARD_REPO = os.environ["BOARD_REPO"]
+MIRROR_REPOS = {"bounty-plaza", "bounty-board"}
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 PAYMENT_LINK = os.environ.get("PAYMENT_LINK", "")
@@ -96,7 +97,14 @@ def is_mirror(issue):
     """Issue qui pointe vers notre propre board (boucle de miroirs bounty-plaza → board)."""
     text = f"{issue.get('title') or ''}\n{issue.get('body') or ''}".lower()
     board_name = BOARD_REPO.lower()
-    return board_name in text or f"{board_name.split('/')[-1]}#" in text or "bounty-plaza" in text
+    repo = (issue.get("repository_url") or "").split("/repos/")[-1].lower()
+    repo_name = repo.split("/")[-1]
+    return (
+        board_name in text
+        or f"{board_name.split('/')[-1]}#" in text
+        or "bounty-plaza" in text
+        or repo_name in MIRROR_REPOS
+    )
 
 
 def gh_get(url, params=None):

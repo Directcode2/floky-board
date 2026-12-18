@@ -52,6 +52,10 @@ def test_is_mirror_detects_board_links(bot):
     assert bot.is_mirror({"body": "https://github.com/a/b/issues/1"}) is False
     assert bot.is_mirror({"title": "[BOUNTY $300] board#22 — rest", "body": "Link"}) is True
     assert bot.is_mirror({"title": "[BOUNTY $300] bounty-plaza#44 — rest", "body": "Link"}) is True
+    mirror_repo = {"title": "[Bounty] x", "body": "y", "repository_url": "https://api.github.com/repos/foo/bounty-plaza"}
+    real_repo = {"title": "[Bounty] x", "body": "y", "repository_url": "https://api.github.com/repos/t/r"}
+    assert bot.is_mirror(mirror_repo) is True
+    assert bot.is_mirror(real_repo) is False
 
 
 def test_main_skips_stale_and_mirror_issues(bot, tmp_path, monkeypatch):
