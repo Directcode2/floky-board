@@ -1,11 +1,11 @@
-# BOUNTY-BROKER
+﻿# BOUNTY-BROKER
 
 Courtier de primes open-source automatisé : scanne GitHub, score les primes, publie les meilleures sur le board et sur Telegram, gère les `/claim` et réclame une commission de 10 %.
 
 ## Fonctionnement
 
 1. **Scan** (`bot.py`) — recherche les issues ouvertes avec les labels `bounty`, `💎 Bounty`, `bounty-available`, filtre par niche (`languages`) et montant (`min_amount`), score `montant / (1 + concurrence) × fraîcheur`.
-2. **Publication** — crée une issue sur le board `saidanihocine063-lab/floky-board` (labels `bounty`, `lang:<x>`, `open`) et poste sur Telegram (Bot API `sendMessage`).
+2. **Publication** — crée une issue sur le board `Directcode2/floky-board` (labels `bounty`, `lang:<x>`, `open`) et poste sur Telegram (Bot API `sendMessage`).
 3. **Réclamation** (`claim.py`) — sur commentaire `/claim` (espaces en tête tolérés) **ou depuis le corps d'une PR** (`/claim #N`, événement `pull_request_target`) : assigne le dev, pose le label `claimed`, poste le montant de la commission et l'adresse de paiement crypto (USDT BEP20). Un `/claim` nu en commentaire de PR retombe sur la référence `Closes #N` du corps. Premier réclamant = propriétaire : un `/claim` ultérieur ne vole jamais une prime déjà réclamée (le bot retrouve le premier réclamant dans ses commentaires). Mode **reconcile** (push sur `claim.py`/`claim.yml` + `workflow_dispatch`) : rattrape les `/claim` manqués (corps de PR ou commentaires de PR) et répare les assignations manquantes ou erronées, idempotent.
 4. **Règlement** (`sync_claimed` dans `bot.py`) — quand l'issue d'origine est fermée : vérifie la **preuve de paiement** dans les commentaires de l'issue source (`paid`, `tx`, `0x…`, `✅`…), label `solved`, clôture, commission due (ou alerte « preuve non détectée »).
 5. **Commission** (`sync_commissions` dans `bot.py`) — suit la commission courtier : `due` → `declared` (tx postée en commentaire) → `verified` (transfert USDT BEP20 vérifié on-chain via JSON-RPC BSC, sans clé) ; rappel automatique à J+1 puis toutes les 48 h tant que la commission est due.
@@ -58,7 +58,7 @@ Courtier de primes open-source automatisé : scanne GitHub, score les primes, pu
 ```bash
 pip install -r requirements.txt
 export GITHUB_TOKEN=...        # token avec droits issues:write sur le board
-export BOARD_REPO=saidanihocine063-lab/floky-board
+export BOARD_REPO=Directcode2/floky-board
 python bot.py
 ```
 
@@ -80,6 +80,6 @@ python -m pytest -q
   "min_amount": 50,
   "languages": ["Python", "Rust", "Go", "TypeScript", "JavaScript"],
   "commission_rate": 0.1,
-  "board_url": "https://github.com/saidanihocine063-lab/floky-board"
+  "board_url": "https://github.com/Directcode2/floky-board"
 }
 ```
