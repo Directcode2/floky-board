@@ -3,9 +3,9 @@
 Objectif : être **le premier** à ouvrir une PR propre sur une prime réelle, puis la faire merger.
 
 ## 1. Cadence (automatique)
-- `ticker` : toutes les **10 min** → `bounty-scan` + `auto-merge` + ré-armement.
+- `ticker` : boucle auto-entretenue toutes les **5 min** → `bounty-scan` + `auto-merge` + ré-armement.
 - `watchdog` : alerte Telegram si aucun scan réussi depuis **25 min**.
-- Réveil Cherry : toutes les **15 min** (timeout 20 min) → rapport + suivi des PR externes.
+- Réveil Cherry : toutes les **5 min** (timeout 15 min) → rapport + suivi des PR externes.
 
 ## 2. Choix de la cible (ordre strict)
 1. Prime **ouverte**, **non assignée**, **0 PR ouverte** liée (vérifier `linked PR` / `Fixes #N`).
@@ -49,3 +49,10 @@ Objectif : être **le premier** à ouvrir une PR propre sur une prime réelle, p
 3. **Sources élargies** : requête `org:tenstorrent label:bounty state:open is:issue`
    (tout le org, pas seulement tt-metal) + labels `bounty`, `💎 Bounty` (Algora), `bounty-available`.
    Huntr / opire : pas de listing GitHub exploitable aujourd'hui (vérifié le 2026-12-16).
+
+## 8. Comptes, board et paiement
+- Board : `https://github.com/Directcode2/floky-board` — compte GitHub `Directcode2` (l'ancien `saidanihocine063-lab` est suspendu).
+- Telegram : `@Houhounagbot`, chat id dans le secret Actions `TELEGRAM_CHAT_ID`.
+- Commission 10 % : USDT BEP20 `0x81aeb19ee2a991d416ca7b038b92465842e9b684` (secret `PAYMENT_LINK`) ou Binance Pay ID `788371583` (`config.json` → `binance_pay_id`).
+- Miroirs à ignorer : `config.json` → `mirror_repos` (`bounty-plaza`, `bounty-board`).
+- Secrets Actions du dépôt : `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `PAYMENT_LINK`.
