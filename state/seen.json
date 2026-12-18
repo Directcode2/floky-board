@@ -1,1 +1,362 @@
-{}
+{
+  "7082060896": {
+    "board": 75,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 28.5,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4515",
+    "at": "2026-12-18T13:24:55.281087+00:00",
+    "notified": false
+  },
+  "7082060664": {
+    "board": 76,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 42.7,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4514",
+    "at": "2026-12-18T13:24:56.906031+00:00",
+    "notified": false
+  },
+  "7079764081": {
+    "board": 77,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 27.8,
+    "url": "https://github.com/digitopia376-sketch/bounty-board/issues/73",
+    "at": "2026-12-18T13:24:58.746064+00:00",
+    "notified": false
+  },
+  "7074085695": {
+    "board": 78,
+    "amount": 5000.0,
+    "lang": "Python",
+    "score": 3890.3,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4502",
+    "at": "2026-12-18T13:25:00.524429+00:00",
+    "notified": false
+  },
+  "7074085525": {
+    "board": 79,
+    "amount": 5000.0,
+    "lang": "Python",
+    "score": 7780.4,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4501",
+    "at": "2026-12-18T13:25:02.430725+00:00",
+    "notified": false
+  },
+  "7074085338": {
+    "board": 80,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 77.8,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4500",
+    "at": "2026-12-18T13:25:04.174087+00:00",
+    "notified": false
+  },
+  "7074085127": {
+    "board": 81,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 77.8,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4499",
+    "at": "2026-12-18T13:25:06.169935+00:00",
+    "notified": false
+  },
+  "7074084736": {
+    "board": 82,
+    "amount": 430.0,
+    "lang": "Python",
+    "score": 669.1,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4497",
+    "at": "2026-12-18T13:25:07.884655+00:00",
+    "notified": false
+  },
+  "7074084941": {
+    "board": 83,
+    "amount": 430.0,
+    "lang": "Python",
+    "score": 334.5,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4498",
+    "at": "2026-12-18T13:25:09.902495+00:00",
+    "notified": false
+  },
+  "7072768161": {
+    "board": 84,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 19.1,
+    "url": "https://github.com/digitopia376-sketch/bounty-board/issues/70",
+    "at": "2026-12-18T13:25:11.676067+00:00",
+    "notified": false
+  },
+  "7068314065": {
+    "board": 85,
+    "amount": 300.0,
+    "lang": "Python",
+    "score": 422.5,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4490",
+    "at": "2026-12-18T13:25:13.618244+00:00",
+    "notified": false
+  },
+  "7068313774": {
+    "board": 86,
+    "amount": 200.0,
+    "lang": "Python",
+    "score": 281.7,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4488",
+    "at": "2026-12-18T13:25:15.375845+00:00",
+    "notified": false
+  },
+  "7068313923": {
+    "board": 87,
+    "amount": 300.0,
+    "lang": "Python",
+    "score": 422.5,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4489",
+    "at": "2026-12-18T13:25:17.001147+00:00",
+    "notified": false
+  },
+  "7068313611": {
+    "board": 88,
+    "amount": 150.0,
+    "lang": "Python",
+    "score": 211.3,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4487",
+    "at": "2026-12-18T13:25:18.865494+00:00",
+    "notified": false
+  },
+  "7068313308": {
+    "board": 89,
+    "amount": 200.0,
+    "lang": "Python",
+    "score": 281.7,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4485",
+    "at": "2026-12-18T13:25:20.614489+00:00",
+    "notified": false
+  },
+  "7068313464": {
+    "board": 90,
+    "amount": 150.0,
+    "lang": "Python",
+    "score": 211.3,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4486",
+    "at": "2026-12-18T13:25:22.307492+00:00",
+    "notified": false
+  },
+  "7068313178": {
+    "board": 91,
+    "amount": 300.0,
+    "lang": "Python",
+    "score": 422.5,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4484",
+    "at": "2026-12-18T13:25:23.899376+00:00",
+    "notified": false
+  },
+  "7068313045": {
+    "board": 92,
+    "amount": 300.0,
+    "lang": "Python",
+    "score": 422.5,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4483",
+    "at": "2026-12-18T13:25:25.562033+00:00",
+    "notified": false
+  },
+  "7064816639": {
+    "board": 93,
+    "amount": 150.0,
+    "lang": "Python",
+    "score": 65.8,
+    "url": "https://github.com/digitopia376-sketch/bounty-board/issues/65",
+    "at": "2026-12-18T13:25:27.337956+00:00",
+    "notified": false
+  },
+  "7064816088": {
+    "board": 94,
+    "amount": 200.0,
+    "lang": "Python",
+    "score": 263.1,
+    "url": "https://github.com/digitopia376-sketch/bounty-board/issues/64",
+    "at": "2026-12-18T13:25:29.051573+00:00",
+    "notified": false
+  },
+  "7064815563": {
+    "board": 95,
+    "amount": 300.0,
+    "lang": "Python",
+    "score": 394.7,
+    "url": "https://github.com/digitopia376-sketch/bounty-board/issues/63",
+    "at": "2026-12-18T13:25:30.794802+00:00",
+    "notified": false
+  },
+  "7064814965": {
+    "board": 96,
+    "amount": 300.0,
+    "lang": "Python",
+    "score": 394.7,
+    "url": "https://github.com/digitopia376-sketch/bounty-board/issues/62",
+    "at": "2026-12-18T13:25:32.590442+00:00",
+    "notified": false
+  },
+  "7064736585": {
+    "board": 97,
+    "amount": 5000.0,
+    "lang": "Python",
+    "score": 6568.1,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4482",
+    "at": "2026-12-18T13:25:34.314258+00:00",
+    "notified": false
+  },
+  "7064736308": {
+    "board": 98,
+    "amount": 2000.0,
+    "lang": "Python",
+    "score": 2627.2,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4480",
+    "at": "2026-12-18T13:25:36.019057+00:00",
+    "notified": false
+  },
+  "7064736446": {
+    "board": 99,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 65.7,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4481",
+    "at": "2026-12-18T13:25:37.679823+00:00",
+    "notified": false
+  },
+  "7064736116": {
+    "board": 100,
+    "amount": 100.0,
+    "lang": "Python",
+    "score": 131.3,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4479",
+    "at": "2026-12-18T13:25:39.481826+00:00",
+    "notified": false
+  },
+  "7064735310": {
+    "board": 101,
+    "amount": 100.0,
+    "lang": "Python",
+    "score": 131.3,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4474",
+    "at": "2026-12-18T13:25:41.281690+00:00",
+    "notified": false
+  },
+  "7064735140": {
+    "board": 102,
+    "amount": 2000.0,
+    "lang": "Python",
+    "score": 2627.0,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4473",
+    "at": "2026-12-18T13:25:42.906292+00:00",
+    "notified": false
+  },
+  "7064734847": {
+    "board": 103,
+    "amount": 5000.0,
+    "lang": "Python",
+    "score": 6567.6,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4471",
+    "at": "2026-12-18T13:25:44.721300+00:00",
+    "notified": false
+  },
+  "7064735001": {
+    "board": 104,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 65.7,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4472",
+    "at": "2026-12-18T13:25:46.571048+00:00",
+    "notified": false
+  },
+  "7064733222": {
+    "board": 105,
+    "amount": 3000.0,
+    "lang": "Python",
+    "score": 3940.3,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4461",
+    "at": "2026-12-18T13:25:48.092903+00:00",
+    "notified": false
+  },
+  "7064731803": {
+    "board": 106,
+    "amount": 3000.0,
+    "lang": "Python",
+    "score": 3940.2,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4452",
+    "at": "2026-12-18T13:25:49.877095+00:00",
+    "notified": false
+  },
+  "7064731462": {
+    "board": 107,
+    "amount": 5000.0,
+    "lang": "Python",
+    "score": 6566.9,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4450",
+    "at": "2026-12-18T13:25:51.615225+00:00",
+    "notified": false
+  },
+  "7064731309": {
+    "board": 108,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 65.7,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4449",
+    "at": "2026-12-18T13:25:53.372498+00:00",
+    "notified": false
+  },
+  "7064730972": {
+    "board": 109,
+    "amount": 100.0,
+    "lang": "Python",
+    "score": 131.3,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4447",
+    "at": "2026-12-18T13:25:55.144282+00:00",
+    "notified": false
+  },
+  "7064731155": {
+    "board": 110,
+    "amount": 2000.0,
+    "lang": "Python",
+    "score": 2626.7,
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4448",
+    "at": "2026-12-18T13:25:56.897636+00:00",
+    "notified": false
+  },
+  "6582907831": {
+    "board": 111,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 1.9,
+    "url": "https://github.com/madin-ll/bounty-pipeline-e2e-verify/issues/1",
+    "at": "2026-12-18T13:25:58.966186+00:00",
+    "notified": false
+  },
+  "6899796538": {
+    "board": 112,
+    "amount": 5000.0,
+    "lang": "Python",
+    "score": 1000.0,
+    "url": "https://github.com/tenstorrent/tt-metal/issues/69121",
+    "at": "2026-12-18T13:26:00.597297+00:00",
+    "notified": false
+  },
+  "6360517571": {
+    "board": 113,
+    "amount": 2000.0,
+    "lang": "Python",
+    "score": 266.6,
+    "url": "https://github.com/tenstorrent/tt-metal/issues/65437",
+    "at": "2026-12-18T13:26:02.207432+00:00",
+    "notified": false
+  },
+  "6253833549": {
+    "board": 114,
+    "amount": 100.0,
+    "lang": "Python",
+    "score": 13.3,
+    "url": "https://github.com/tenstorrent/tt-metal/issues/64732",
+    "at": "2026-12-18T13:26:03.860986+00:00",
+    "notified": false
+  }
+}
