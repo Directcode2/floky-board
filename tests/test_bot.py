@@ -466,7 +466,7 @@ def test_notify_pending_posts_unannounced_once(bot, monkeypatch):
         },
     )
     posted = []
-    monkeypatch.setattr(bot, "telegram_post", lambda i, a, lang, s, n: posted.append((n, a)))
+    monkeypatch.setattr(bot, "telegram_post", lambda i, a, lang, s, n: posted.append((n, a)) or True)
     monkeypatch.setattr(bot.time, "sleep", lambda s: None)
 
     assert bot.notify_pending(seen) == 1
@@ -568,3 +568,44 @@ def test_trust_factor_prefers_active_popular_repo(bot):
     assert bot.trust_factor({"stars": 500, "pushed_at": recent}) == 1.2
     assert bot.trust_factor({"stars": 0, "pushed_at": old}) == 0.8
     assert bot.trust_factor({"stars": 0, "pushed_at": None}) == 1.0
+
+
+def _issue():
+    return {"title": "[Bounty $800] Fix", "html_url": "https://github.com/a/b/issues/1"}
+
+
+def test_telegram_post_checks_http_status(bot, monkeypatch):
+    monkeypatch.setattr(bot, "TELEGRAM_TOKEN", "123:abc")
+    monkeypatch.setattr(bot, "TELEGRAM_CHAT_ID", "42")
+    monkeypatch.setattr(bot.time, "sleep", lambda s: None)
+
+    class Resp:
+        def __init__(self, code):
+            self.code = code
+
+        def raise_for_status(self):
+            if self.code >= 400:
+                raise bot.requests.HTTPError(f"{self.code} from Telegram")
+
+    monkeypatch.setattr(bot.requests, "post", lambda *a, **k: Resp(401))
+    with pytest.raises(bot.requests.HTTPError):
+        bot.telegram_post(_issue(), 800, "Python", 800, 7)
+
+    monkeypatch.setattr(bot.requests, "post", lambda *a, **k: Resp(200))
+    assert bot.telegram_post(_issue(), 800, "Python", 800, 7) is True
+
+
+def test_notify_pending_keeps_entry_when_telegram_rejects(bot, monkeypatch):
+    monkeypatch.setattr(bot, "TELEGRAM_TOKEN", "123:abc")
+    monkeypatch.setattr(bot, "TELEGRAM_CHAT_ID", "42")
+    monkeypatch.setattr(bot, "gh_get", lambda url, params=None: {"title": "[Bounty $800] Fix", "html_url": url})
+    monkeypatch.setattr(bot.time, "sleep", lambda s: None)
+
+    def boom(*a, **k):
+        raise bot.requests.HTTPError("401 Unauthorized")
+
+    monkeypatch.setattr(bot, "telegram_post", boom)
+    seen = {"2": {"board": 2, "amount": 800, "lang": "Python", "score": 800, "url": "https://github.com/a/b/issues/2"}}
+    assert bot.notify_pending(seen) == 0
+    assert not seen["2"].get("notified")
+    assert bot.notify_pending(seen) == 0

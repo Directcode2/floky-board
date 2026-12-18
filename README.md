@@ -1,5 +1,7 @@
 # BOUNTY-BROKER
 
+[![tests](https://github.com/Directcode2/floky-board/actions/workflows/tests.yml/badge.svg)](https://github.com/Directcode2/floky-board/actions/workflows/tests.yml) [![bounty-scan](https://github.com/Directcode2/floky-board/actions/workflows/bounty.yml/badge.svg)](https://github.com/Directcode2/floky-board/actions/workflows/bounty.yml) [![CodeQL](https://github.com/Directcode2/floky-board/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/Directcode2/floky-board/security/code-scanning)
+
 Courtier de primes open-source automatisé : scanne GitHub, score les primes, publie les meilleures sur le board et sur Telegram, gère les `/claim` et réclame une commission de 10 %.
 
 ## Fonctionnement

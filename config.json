@@ -18,5 +18,9 @@
   "commission_rate": 0.1,
   "payment_network": "USDT BEP20",
   "binance_pay_id": "788371583",
+  "mirror_repos": [
+    "bounty-plaza",
+    "bounty-board"
+  ],
   "board_url": "https://github.com/Directcode2/floky-board"
 }

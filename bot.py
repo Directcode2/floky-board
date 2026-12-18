@@ -16,7 +16,6 @@ import gh
 API = "https://api.github.com"
 TOKEN = os.environ["GITHUB_TOKEN"]
 BOARD_REPO = os.environ["BOARD_REPO"]
-MIRROR_REPOS = {"bounty-plaza", "bounty-board"}
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 PAYMENT_LINK = os.environ.get("PAYMENT_LINK", "")
@@ -30,6 +29,7 @@ HEADERS = {
 
 CFG = json.loads(Path("config.json").read_text())
 BINANCE_PAY_ID = CFG.get("binance_pay_id", "")
+MIRROR_REPOS = {name.lower() for name in CFG.get("mirror_repos", ["bounty-plaza", "bounty-board"])}
 STATE_DIR = Path("state")
 SEEN_FILE = STATE_DIR / "seen.json"
 REPOS_FILE = STATE_DIR / "repos.json"
@@ -190,8 +190,9 @@ def create_board_issue(issue, amount, language, sc):
 
 
 def telegram_post(issue, amount, language, sc, board_number):
+    """Poste l'annonce ; True si Telegram l'a acceptée (HTTP 2xx), False si non configuré."""
     if not (TELEGRAM_TOKEN and TELEGRAM_CHAT_ID):
-        return
+        return False
     text = (
         f"${amount:g} {language} · score {sc}\n"
         f"{issue['title'][:100]}\n"
@@ -203,12 +204,14 @@ def telegram_post(issue, amount, language, sc, board_number):
     # 3 tentatives : le runner GitHub coupe parfois la connexion TLS vers api.telegram.org
     for attempt in range(3):
         try:
-            requests.post(url, json=payload, timeout=30)
-            return
+            response = requests.post(url, json=payload, timeout=30)
+            response.raise_for_status()
+            return True
         except requests.RequestException:
             if attempt == 2:
                 raise
             time.sleep(2 * (attempt + 1))
+    return False
 
 
 def notify_pending(seen):
@@ -224,13 +227,19 @@ def notify_pending(seen):
             issue = gh_get(url.replace("https://github.com/", f"{API}/repos/"))
         except requests.HTTPError:
             continue
-        telegram_post(
-            issue,
-            float(entry.get("amount", 0.0)),
-            entry.get("lang", "unknown"),
-            entry.get("score", 0),
-            entry["board"],
-        )
+        try:
+            ok = telegram_post(
+                issue,
+                float(entry.get("amount", 0.0)),
+                entry.get("lang", "unknown"),
+                entry.get("score", 0),
+                entry["board"],
+            )
+        except requests.RequestException as exc:
+            print(f"telegram: annonce #{entry['board']} non partie — {exc}")
+            continue
+        if not ok:
+            continue
         entry["notified"] = True
         posted += 1
         time.sleep(1)
@@ -529,7 +538,11 @@ def main():
             continue
         sc = round(score(amount, issue.get("comments", 0), issue["created_at"]) * trust_factor(info), 1)
         board_number = create_board_issue(issue, amount, language, sc)
-        telegram_post(issue, amount, language, sc, board_number)
+        notified = False
+        try:
+            notified = telegram_post(issue, amount, language, sc, board_number)
+        except requests.RequestException as exc:
+            print(f"telegram: annonce #{board_number} non partie — {exc}")
         seen[key] = {
             "board": board_number,
             "amount": amount,
@@ -537,7 +550,7 @@ def main():
             "score": sc,
             "url": issue["html_url"],
             "at": datetime.now(timezone.utc).isoformat(),
-            "notified": bool(TELEGRAM_TOKEN and TELEGRAM_CHAT_ID),
+            "notified": notified,
         }
         created += 1
         time.sleep(1)
