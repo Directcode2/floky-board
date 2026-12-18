@@ -94,7 +94,9 @@ def is_fresh(issue, now=None):
 
 def is_mirror(issue):
     """Issue qui pointe vers notre propre board (boucle de miroirs bounty-plaza → board)."""
-    return BOARD_REPO.lower() in (issue.get("body") or "").lower()
+    text = f"{issue.get('title') or ''}\n{issue.get('body') or ''}".lower()
+    board_name = BOARD_REPO.lower()
+    return board_name in text or f"{board_name.split('/')[-1]}#" in text or "bounty-plaza" in text
 
 
 def gh_get(url, params=None):

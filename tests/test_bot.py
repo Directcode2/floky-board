@@ -50,6 +50,8 @@ def test_is_fresh_skips_closed_and_old(bot):
 def test_is_mirror_detects_board_links(bot):
     assert bot.is_mirror({"body": "Source URL https://github.com/owner/board/issues/22"}) is True
     assert bot.is_mirror({"body": "https://github.com/a/b/issues/1"}) is False
+    assert bot.is_mirror({"title": "[BOUNTY $300] board#22 — rest", "body": "Link"}) is True
+    assert bot.is_mirror({"title": "[BOUNTY $300] bounty-plaza#44 — rest", "body": "Link"}) is True
 
 
 def test_main_skips_stale_and_mirror_issues(bot, tmp_path, monkeypatch):
