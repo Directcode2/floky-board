@@ -1,4 +1,4 @@
-﻿{
+{
   "queries": [
     "label:bounty state:open is:issue",
     "label:\"💎 Bounty\" state:open is:issue",

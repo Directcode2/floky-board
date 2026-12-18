@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Coup diabolique n°2 — primes ouvertes dont la PR liée est bloquée.
 
 Une prime est « prenable » si sa PR liée est :

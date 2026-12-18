@@ -1,4 +1,4 @@
-﻿# BOUNTY-BROKER
+# BOUNTY-BROKER
 
 Courtier de primes open-source automatisé : scanne GitHub, score les primes, publie les meilleures sur le board et sur Telegram, gère les `/claim` et réclame une commission de 10 %.
 

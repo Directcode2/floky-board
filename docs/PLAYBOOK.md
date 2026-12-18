@@ -1,4 +1,4 @@
-﻿# PLAYBOOK — course à la prime (senior, chirurgical, sécurisé)
+# PLAYBOOK — course à la prime (senior, chirurgical, sécurisé)
 
 Objectif : être **le premier** à ouvrir une PR propre sur une prime réelle, puis la faire merger.
 
