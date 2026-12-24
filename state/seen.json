@@ -38,5 +38,23 @@
     "url": "https://github.com/tenstorrent/tt-metal/issues/64732",
     "at": "2026-12-18T13:26:03.860986+00:00",
     "notified": true
+  },
+  "7232918334": {
+    "board": 116,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 108.9,
+    "url": "https://github.com/alfrexo95/bounty-bot/issues/142",
+    "at": "2026-12-24T01:04:31.387477+00:00",
+    "notified": true
+  },
+  "7232917962": {
+    "board": 117,
+    "amount": 50.0,
+    "lang": "Python",
+    "score": 108.9,
+    "url": "https://github.com/alfrexo95/bounty-bot/issues/141",
+    "at": "2026-12-24T01:04:33.485018+00:00",
+    "notified": true
   }
 }
