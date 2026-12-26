@@ -56,5 +56,14 @@
     "url": "https://github.com/alfrexo95/bounty-bot/issues/141",
     "at": "2026-12-24T01:04:33.485018+00:00",
     "notified": true
+  },
+  "7298070011": {
+    "board": 119,
+    "amount": 20000.0,
+    "lang": "Python",
+    "score": 43541.6,
+    "url": "https://github.com/alfrexo95/bounty-bot/issues/146",
+    "at": "2026-12-26T21:15:19.303988+00:00",
+    "notified": true
   }
 }
