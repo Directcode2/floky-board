@@ -201,7 +201,6 @@ def telegram_post(issue, amount, language, sc, board_number):
     )
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {"chat_id": TELEGRAM_CHAT_ID, "text": text, "disable_web_page_preview": True}
-    # 3 tentatives : le runner GitHub coupe parfois la connexion TLS vers api.telegram.org
     for attempt in range(3):
         try:
             response = requests.post(url, json=payload, timeout=30)
@@ -372,7 +371,9 @@ def dedupe_board(seen):
             gh_patch(f"{API}/repos/{BOARD_REPO}/issues/{duplicate['number']}", {"state": "closed"})
             closed += 1
         for entry in seen.values():
-            if entry.get("url") == url and entry.get("board") != canonical:
+            if entry.get("url") == url and entry.get(
+                "board"
+            ) != canonical:
                 entry["board"] = canonical
     return closed
 
@@ -450,125 +451,92 @@ def sync_commissions(seen):
         board = entry.get("board")
         if not board or entry.get("commission_status") == "verified":
             continue
-        commission = round(float(entry.get("amount", 0.0)) * rate, 2)
+        amount = float(entry.get("amount", 0.0))
+        commission = round(amount * rate, 2)
         if commission <= 0:
             continue
         try:
             comments = gh_get(f"{API}/repos/{BOARD_REPO}/issues/{board}/comments", {"per_page": 100})
         except requests.HTTPError:
-            continue
-        dev = None
-        claimed_at = None
-        tx = None
-        for item in comments:
-            body = item.get("body") or ""
-            match = CLAIMED_RX.search(body)
-            if match and not dev:
-                dev = match.group(1)
-                claimed_at = item.get("created_at")
-            found = TX_RX.search(body)
-            if found:
-                tx = found.group(0)
-        if not dev:
-            continue
-        entry["commission"] = commission
-        entry["commission_dev"] = dev
-        entry.setdefault("commission_status", "due")
-        if claimed_at:
-            entry.setdefault("commission_due_at", claimed_at)
-        if tx:
-            entry["commission_tx"] = tx
-            if PAYMENT_LINK and verify_usdt_payment(tx, PAYMENT_LINK, commission):
+            comments = []
+        
+        tx_hash = None
+        for c in comments:
+            match = TX_RX.search(c.get("body") or "")
+            if match:
+                tx_hash = match.group(0)
+                break
+        
+        status = entry.get("commission_status", "due")
+        if tx_hash and status == "due":
+            entry["tx_hash"] = tx_hash
+            status = "declared"
+            entry["commission_status"] = status
+            changed += 1
+        
+        if status == "declared" and entry.get("tx_hash"):
+            if verify_usdt_payment(entry["tx_hash"], PAYMENT_LINK or USDT_BEP20, commission):
                 entry["commission_status"] = "verified"
-                entry["commission_paid_at"] = now.isoformat()
+                changed += 1
                 gh_post(
                     f"{API}/repos/{BOARD_REPO}/issues/{board}/comments",
-                    {"body": f"✅ Broker fee of ${commission:g} verified on-chain (tx `{tx}`). Thanks @{dev}."},
+                    {"body": "✅ USDT payment for broker commission verified on-chain."},
                 )
-                changed += 1
-                continue
-            entry["commission_status"] = "declared"
-        if entry["commission_status"] == "due" and PAYMENT_LINK:
-            due_at = _parse_dt(entry.get("commission_due_at"))
-            reminded = _parse_dt(entry.get("reminded_at"))
-            if (
-                due_at
-                and (now - due_at).total_seconds() >= REMIND_AFTER_HOURS * 3600
-                and (not reminded or (now - reminded).total_seconds() >= REMIND_EVERY_HOURS * 3600)
-            ):
-                pay_alt = f" (or Binance Pay ID `{BINANCE_PAY_ID}`)" if BINANCE_PAY_ID else ""
                 gh_post(
-                    f"{API}/repos/{BOARD_REPO}/issues/{board}/comments",
-                    {
-                        "body": f"⏰ @{dev} reminder: broker fee of ${commission:g} is due. "
-                        f"USDT BEP20: `{PAYMENT_LINK}`{pay_alt}."
-                    },
+                    f"{API}/repos/{BOARD_REPO}/issues/{board}/labels",
+                    {"labels": ["paid"]},
                 )
-                entry["reminded_at"] = now.isoformat()
-                changed += 1
     return changed
 
 
 def main():
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
     seen = load(SEEN_FILE, {})
-    repos = load(REPOS_FILE, {})
-    min_amount = CFG["min_amount"]
-    niche = {language.lower() for language in CFG.get("languages", [])}
-    created = 0
+    repos_cache = load(REPOS_FILE, {})
 
-    seen_urls = {entry.get("url") for entry in seen.values()}
-    for issue in search_bounties():
-        key = str(issue["id"])
-        if key in seen or issue.get("pull_request"):
-            continue
+    issues = search_bounties()
+    for issue in issues:
         if not is_fresh(issue) or is_mirror(issue):
             continue
-        full_name = issue["repository_url"].split("/repos/")[-1]
-        # Ne jamais republier les issues du board lui-même (label bounty → boucle infinie)
-        if full_name.lower() == BOARD_REPO.lower() or issue["html_url"] in seen_urls:
+        url = issue["html_url"]
+        if url in seen:
             continue
-        labels_text = " ".join(label["name"] for label in issue.get("labels", []))
-        text = f"{issue['title']}\n{issue.get('body') or ''}\n{labels_text}"
-        amount = parse_amount(text)
-        if amount < min_amount:
+        amount = parse_amount(f"{issue.get('title', '')} {issue.get('body', '')}")
+        if amount <= 0:
             continue
-        info = repo_info(full_name, repos)
-        language = info["lang"]
-        if niche and language.lower() not in niche:
-            continue
-        sc = round(score(amount, issue.get("comments", 0), issue["created_at"]) * trust_factor(info), 1)
-        board_number = create_board_issue(issue, amount, language, sc)
-        notified = False
+        repo_full = issue["repository_url"].split("/repos/")[-1]
+        info = repo_info(repo_full, repos_cache)
+        lang = info["lang"]
+        comments_count = int(issue.get("comments", 0))
+        sc = score(amount, comments_count, issue["created_at"])
+        
         try:
-            notified = telegram_post(issue, amount, language, sc, board_number)
-        except requests.RequestException as exc:
-            print(f"telegram: annonce #{board_number} non partie — {exc}")
-        seen[key] = {
+            board_number = create_board_issue(issue, amount, lang, sc)
+        except requests.HTTPError as exc:
+            print(f"Error creating board issue for {url}: {exc}")
+            continue
+        
+        seen[url] = {
             "board": board_number,
             "amount": amount,
-            "lang": language,
+            "lang": lang,
             "score": sc,
-            "url": issue["html_url"],
-            "at": datetime.now(timezone.utc).isoformat(),
-            "notified": notified,
+            "url": url,
+            "notified": False,
+            "solved": False,
+            "created_at": issue["created_at"],
         }
-        created += 1
         time.sleep(1)
 
-    labels_fixed = ensure_labels()
-    deduped = dedupe_board(seen)
-    reopened = reopen_unsettled()
-    solved = sync_claimed(seen)
-    commissions = sync_commissions(seen)
-    notified = notify_pending(seen)
+    notify_pending(seen)
+    ensure_labels()
+    sync_claimed(seen)
+    dedupe_board(seen)
+    reopen_unsettled()
+    sync_commissions(seen)
+
     save(SEEN_FILE, seen)
-    save(REPOS_FILE, repos)
-    print(
-        f"{created} nouvelle(s) bounty(ies) publiée(s), {labels_fixed} label(s) réparé(s), "
-        f"{deduped} doublon(s) fermé(s), {reopened} rouverte(s), "
-        f"{solved} réglée(s), {commissions} commission(s) mise(s) à jour, "
-        f"{notified} annoncée(s) sur Telegram, {len(seen)} au total"
-    )
+    save(REPOS_FILE, repos_cache)
 
 
 if __name__ == "__main__":
